@@ -8,6 +8,7 @@ import { cachedFetch } from '@/lib/content-cache';
 import { ExternalLink, X, Globe, FileText, ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PortfolioItem {
+  demo?: boolean;
   id: string;
   titleAr: string;
   titleEn: string;
@@ -105,44 +106,35 @@ function PortfolioCard({ item, onClick }: { item: PortfolioItem; onClick: () => 
 function WebsiteCard({ item, onClick }: { item: PortfolioItem; onClick: () => void }) {
   const { t } = useLanguage();
   const hasImage = isValidImageUrl(item.imageUrl);
-  const host = (item.projectUrl || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const title = t(item.titleAr, item.titleEn);
 
   return (
-    <div className="bw-card group cursor-pointer" onClick={onClick}>
-      <div className="bw-bar" dir="ltr">
-        <i /><i /><i />
-        <span>{host || 'al-daani.xyz'}</span>
-      </div>
-      {hasImage ? (
-        <img
-          src={item.imageUrl}
-          alt={t(item.titleAr, item.titleEn)}
-          loading="lazy"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-        />
-      ) : (
-        <div className="aspect-[16/10] flex items-center justify-center bg-[#0A1628]">
-          <Globe className="h-10 w-10 text-emerald-400/30" />
-        </div>
-      )}
-      <div className="bw-info">
-        <span className="bw-tag">{t('موقع منشور', 'LIVE WEBSITE')}</span>
-        <h3 className="text-base font-bold text-white leading-snug">{t(item.titleAr, item.titleEn)}</h3>
-        {item.projectUrl && (
-          <a
-            href={item.projectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold mt-1"
-            style={{ color: '#2DD4BF' }}
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            {t('افتح الموقع', 'Open live site')}
-          </a>
+    <article className="bw-card group">
+      <button type="button" className="bw-preview" onClick={onClick} aria-label={t(`معاينة ${title}`, `Preview ${title}`)}>
+        {hasImage ? (
+          <img src={item.imageUrl} alt="" loading="lazy" />
+        ) : (
+          <div className="aspect-[16/10] flex items-center justify-center bg-[#0A1628]">
+            <Globe aria-hidden="true" className="h-10 w-10 text-emerald-400/30" />
+          </div>
         )}
+      </button>
+      <div className="bw-info">
+        <span className={`bw-tag ${item.demo ? 'bw-tag-demo' : ''}`}>
+          {item.demo ? t('نموذج تجريبي', 'Design demo') : t('موقع ويب', 'Website')}
+        </span>
+        <h3 className="text-base font-bold text-white leading-snug">{title}</h3>
+        <div className="bw-actions">
+          <button type="button" onClick={onClick} className="bw-details">{t('التفاصيل', 'Details')}</button>
+          {item.projectUrl && (
+            <a href={item.projectUrl} target="_blank" rel="noopener noreferrer" className="bw-link">
+              {item.demo ? t('افتح النموذج', 'Open demo') : t('افتح الموقع', 'Open website')}
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -265,7 +257,7 @@ function Lightbox({
                 className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-gold hover:text-gold-light transition-colors"
               >
                 <ExternalLink className="h-4 w-4" />
-                {t('عرض المشروع', 'View Project')}
+                {item.demo ? t('افتح النموذج', 'Open demo') : t('عرض المشروع', 'View Project')}
               </a>
             )}
           </div>
@@ -314,26 +306,20 @@ export default function PortfolioSection() {
         const live = (Array.isArray(data) ? data : []).filter((item: PortfolioItem) => item.visible);
         // Featured real sites always lead the websites grid; admin-panel items
         // follow, deduplicated by URL so nothing shows twice.
-        const featured: PortfolioItem[] = FEATURED_SITES.map((f, i) => ({
+        const apiWebsites = live.filter((item) => item.category === 'websites');
+        const others = live.filter((item) => item.category !== 'websites');
+        const websites: PortfolioItem[] = mergeWebsites(apiWebsites).map((item, i) => 'id' in item ? item : ({
+          ...item,
           id: `featured-${i}`,
-          titleAr: f.titleAr,
-          titleEn: f.titleEn,
           category: 'websites',
-          imageUrl: f.imageUrl,
-          descriptionAr: f.descriptionAr,
-          descriptionEn: f.descriptionEn,
-          projectUrl: f.projectUrl,
           order: -100 + i,
           visible: true,
         }));
-        const apiWebsites = live.filter((item) => item.category === 'websites');
-        const others = live.filter((item) => item.category !== 'websites');
-        const featuredUrls = new Set(featured.map((f) => (f.projectUrl || '').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '')));
-        const restWebsites = apiWebsites.filter((w) => !featuredUrls.has((w.projectUrl || '').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '')));
-        setItems([...featured, ...restWebsites, ...others]);
+        setItems([...websites, ...others]);
       })
       .catch(() => setItems(FEATURED_SITES.map((f, i) => ({
         id: `featured-${i}`,
+        demo: f.demo,
         titleAr: f.titleAr,
         titleEn: f.titleEn,
         category: 'websites',
@@ -391,12 +377,12 @@ export default function PortfolioSection() {
             </p>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <h2 className="section-title-xl">
-                {t('مواقع وتصاميم ', 'Websites & ')}<span style={{ color: '#C9A84C' }}>{t('أعتز بها', 'Design Work')}</span>
+                {t('مواقع وتصاميم أعتز بها', 'Websites & Design Work')}
               </h2>
               <p className="text-white/50 text-sm max-w-xs leading-relaxed">
                 {t(
-                  'مواقع صممتها وأطلقتها وهي شغالة الآن، إلى جانب هويات وبوستات وبروفايلات صممتها لعملاء حقيقيين',
-                  'Websites I designed and launched that are live now, plus identities, posts and profiles designed for real clients'
+                  'مواقع ونماذج تصميم، إلى جانب بوستات وبروفايلات تعريفية.',
+                  'Websites and design demos, plus marketing posts and company profiles.'
                 )}
               </p>
             </div>
@@ -445,7 +431,7 @@ export default function PortfolioSection() {
                         icon={<i className="fi fi-br-globe text-xs" />}
                         label={t('مواقع الويب', 'Web Projects')}
                       />
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                      <div className="web-project-grid mb-6">
                         {websiteItems.map((item) => (
                           <WebsiteCard key={item.id} item={item} onClick={() => setLightboxItem(item)} />
                         ))}
@@ -485,7 +471,7 @@ export default function PortfolioSection() {
                 </>
               ) : activeCategory === 'websites' ? (
                 /* === WEBSITES only view === */
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="web-project-grid">
                   {filteredItems.map((item) => (
                     <WebsiteCard key={item.id} item={item} onClick={() => setLightboxItem(item)} />
                   ))}

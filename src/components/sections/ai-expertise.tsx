@@ -141,8 +141,7 @@ export default function AIExpertiseSection() {
             {t('نقطة التميز الحقيقية', 'The Real Differentiator')}
           </p>
           <h2 className="section-title-xl">
-            {t('خبرة', 'AI')}{' '}
-            <span style={{ color: '#C8A45A' }}>{t('الذكاء الاصطناعي', 'Expertise')}</span>
+            {t('خبرة الذكاء الاصطناعي', 'AI Expertise')}
           </h2>
           <div className="gold-line mx-auto" style={{ transformOrigin: 'center center' }} />
         </div>

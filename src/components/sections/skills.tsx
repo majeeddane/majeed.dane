@@ -55,7 +55,7 @@ export default function SkillsSection() {
             {t('الأدوات والمهارات', 'Tools & Skills')}
           </p>
           <h2 className="section-title-xl">
-            {t('المهارات', 'Sk')}<span style={{ color: '#C9A84C' }}>{t('', 'ills')}</span>
+            {t('المهارات', 'Skills')}
           </h2>
           <div className="gold-line" />
         </div>

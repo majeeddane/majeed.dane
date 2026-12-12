@@ -68,8 +68,7 @@ export default function Footer({ initialContent = [] }: FooterProps) {
           {/* Brand */}
           <div>
             <h3 className="text-xl font-bold tracking-tight text-white mb-1">
-              <span style={{ color: '#C9A84C' }}>{t('عبدالمجيد', 'Abdulmajeed')}</span>
-              {t(' ضاعني', ' Dhanei')}
+              {t('عبدالمجيد ضاعني', 'Abdulmajeed Dhanei')}
             </h3>
             <p className="text-xs font-semibold uppercase tracking-widest text-white/30 mb-4">
               {t('مصمم جرافيك', 'Graphic Designer')}

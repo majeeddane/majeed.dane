@@ -95,8 +95,7 @@ export default function ClientsSection() {
             {t('ثقة متبادلة', 'Mutual Trust')}
           </p>
           <h2 className="section-title-xl">
-            {t('شركاء', 'Trusted')}{' '}
-            <span style={{ color: '#C8A45A' }}>{t('النجاح', 'By')}</span>
+            {t('شركاء النجاح', 'Trusted By')}
           </h2>
           <div className="gold-line mx-auto" style={{ transformOrigin: 'center center' }} />
         </div>

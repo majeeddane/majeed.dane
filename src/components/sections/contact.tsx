@@ -105,7 +105,7 @@ export default function ContactSection() {
           </p>
           <h2 className="section-title-xl">
             {t('تواصل', 'Get In')}{' '}
-            <span style={{ color: '#C9A84C' }}>{t('معي', 'Touch')}</span>
+            {t('معي', 'Touch')}
           </h2>
           <div className="gold-line" />
         </div>

@@ -91,8 +91,7 @@ export default function Header({ initialContent = [] }: HeaderProps) {
             data-cursor-hover
             className="font-bold tracking-tight transition-all duration-300 text-base text-white flex items-center gap-0"
           >
-            <span style={{ color: '#C9A84C' }}>{t('عبدالمجيد', 'Dhanei')}</span>
-            {t(' ضاعني', '')}
+            {t('عبدالمجيد ضاعني', 'Dhanei')}
           </button>
 
           {/* Desktop Nav */}

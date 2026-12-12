@@ -137,7 +137,7 @@ export default function ExperienceSection() {
           </p>
           <h2 className="section-title-xl">
             {t('الخبرة', 'Work')}{' '}
-            <span style={{ color: '#C9A84C' }}>{t('العملية', 'Experience')}</span>
+            {t('العملية', 'Experience')}
           </h2>
           <div className="gold-line" />
         </div>

@@ -5,13 +5,14 @@ import { useState, useEffect, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { cachedFetch } from '@/lib/content-cache';
 import type { ContentItem } from '@/app/page';
-import { ArrowUpRight, Download, MessageCircle, MapPin, Code2, Palette } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, MessageCircle, MapPin, Code2, Palette } from 'lucide-react';
 
 interface HeroSectionProps {
   initialContent?: ContentItem[];
 }
 
 interface WebItem {
+  demo?: boolean;
   titleAr: string;
   titleEn: string;
   imageUrl: string;
@@ -37,7 +38,7 @@ export default function HeroSection({ initialContent = [] }: HeroSectionProps) {
   }, [initialContent]);
 
   const [content, setContent] = useState(initialMap);
-  const [webItems, setWebItems] = useState<WebItem[]>([]);
+  const [webItems, setWebItems] = useState<(WebItem | (typeof FEATURED_SITES)[number])[]>([]);
 
   useEffect(() => {
     if (initialContent.length > 0) return;
@@ -68,6 +69,11 @@ export default function HeroSection({ initialContent = [] }: HeroSectionProps) {
 
   const profileImageUrl = content['profile_image']?.valueAr || null;
   const cvUrl = content['cv_file']?.valueAr || null;
+  const portfolioFile = content['portfolio_file'];
+  const portfolioFileUrl = isRTL
+    ? portfolioFile?.valueAr || portfolioFile?.valueEn
+    : portfolioFile?.valueEn || portfolioFile?.valueAr;
+  const designPdfUrl = portfolioFileUrl?.trim().startsWith('https://') ? portfolioFileUrl.trim() : null;
   const stat = (k: string, fallback: string) => content[k]?.valueAr || fallback;
 
   const handleCv = () => {
@@ -138,6 +144,13 @@ export default function HeroSection({ initialContent = [] }: HeroSectionProps) {
               {t('شاهد أعمالي', 'View my work')}
               <ArrowUpRight className="h-4 w-4" />
             </button>
+            {designPdfUrl && (
+              <a href={designPdfUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost2 design-pdf-link">
+                <FileText aria-hidden="true" className="h-4 w-4" />
+                {t('ملف أعمال التصميم', 'Design Portfolio')}
+                <span className="design-pdf-format" dir="ltr">PDF</span>
+              </a>
+            )}
             <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost2">
               <MessageCircle className="h-4 w-4" />
               {t('تواصل واتساب', 'WhatsApp me')}
@@ -181,17 +194,18 @@ export default function HeroSection({ initialContent = [] }: HeroSectionProps) {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 hero2-proof hero-in" style={{ animationDelay: '0.6s' }}>
           <div className="proof-label">
             <span className="dot-cyan" />
-            {t('مواقع حقيقية منشورة، افتحها الآن', 'Real live websites, open them now')}
+            {t('مشاريع ويب مختارة', 'Selected web projects')}
           </div>
           <div className="proof-grid">
             {featured.map((w, i) => (
               <a key={i} href={w.projectUrl || '#portfolio'} target={w.projectUrl ? '_blank' : undefined} rel="noopener noreferrer" className="proof-card">
-                <div className="bw-bar" dir="ltr">
-                  <i /><i /><i />
-                  <span>{(w.projectUrl || '').replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 38)}</span>
-                </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={w.imageUrl} alt={t(w.titleAr, w.titleEn)} loading="lazy" />
+                <img src={w.imageUrl} alt="" loading="lazy" />
+                <div className="proof-caption">
+                  <span>{t(w.titleAr, w.titleEn)}</span>
+                  {w.demo && <small className="bw-tag bw-tag-demo">{t('نموذج تجريبي', 'Design demo')}</small>}
+                  <ArrowUpRight aria-hidden="true" className="proof-arrow h-4 w-4" />
+                </div>
               </a>
             ))}
           </div>

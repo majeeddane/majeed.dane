@@ -74,8 +74,7 @@ export default function CoursesSection() {
             {t('المؤهلات والدورات', 'Qualifications & Courses')}
           </p>
           <h2 className="section-title-xl">
-            {t('الشهادات', 'Certifications')}{' '}
-            <span style={{ color: '#C8A45A' }}>{t('والدورات', '& Courses')}</span>
+            {t('الشهادات والدورات', 'Certifications & Courses')}
           </h2>
           <div className="gold-line" />
         </div>

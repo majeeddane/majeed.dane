@@ -84,7 +84,7 @@ export default function ServicesSection() {
           </p>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <h2 className="section-title-xl">
-              {t('الخدمات', 'Ser')}<span style={{ color: '#C9A84C' }}>{t('', 'vices')}</span>
+              {t('الخدمات', 'Services')}
             </h2>
             <p className="text-white/40 text-sm max-w-xs leading-relaxed">
               {t(

@@ -74,7 +74,7 @@ export default function AboutSection({ initialContent = [] }: AboutSectionProps)
             {t('من أنا', 'About Me')}
           </p>
           <h2 className="section-title-xl">
-            {t('نبذة', 'About')}<span style={{ color: '#C9A84C' }}>{t(' عني', '')}</span>
+            {t('نبذة عني', 'About Me')}
           </h2>
           <div className="gold-line" />
         </div>

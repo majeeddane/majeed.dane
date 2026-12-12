@@ -1,8 +1,6 @@
-// Real live sites built by Abdulmajeed. Used as fallback in the hero proof strip
-// and the portfolio websites grid when the admin panel has no website items yet,
-// so a fresh deploy never shows an empty works section. Once matching items are
-// added from the admin panel, the API data wins and this list is ignored.
 export interface FeaturedSite {
+  demo?: boolean;
+  preserveAddedEntry?: boolean;
   titleAr: string;
   titleEn: string;
   descriptionAr: string;
@@ -19,6 +17,25 @@ export const FEATURED_SITES: FeaturedSite[] = [
     descriptionEn: 'Saudi jobs platform: postings, ad import, full admin panel',
     imageUrl: '/works/masar-web-v2.jpg',
     projectUrl: 'https://masar-web-v2.vercel.app',
+  },
+  {
+    demo: true,
+    preserveAddedEntry: true,
+    titleAr: 'شحنك',
+    titleEn: 'Shahnak',
+    descriptionAr: 'نموذج تصميم لمنصة شحن للتجار. الأسعار والبيانات أمثلة؛ الربط والدفع وإصدار البوالص غير مفعّلة.',
+    descriptionEn: 'A shipping platform design demo for merchants. Sample prices and data; integrations, payments, and label issuance are disabled.',
+    imageUrl: '/works/shipping-preview.jpg',
+    projectUrl: 'https://shipping-platform-roan.vercel.app/',
+  },
+  {
+    preserveAddedEntry: true,
+    titleAr: 'قادة الاقتصاد',
+    titleEn: 'Economic Leaders',
+    descriptionAr: 'موقع برنامج إعلامي سعودي يعرض محاور الحلقات وفرص الرعاية.',
+    descriptionEn: 'A Saudi media program website with episode topics and sponsorship information.',
+    imageUrl: '/works/economy-preview.jpg',
+    projectUrl: 'https://economy-ten-sigma.vercel.app/',
   },
   {
     titleAr: 'سوار وعي',
@@ -49,9 +66,12 @@ export const FEATURED_SITES: FeaturedSite[] = [
 const normUrl = (u: string | null | undefined) =>
   (u || '').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
 
-/** Featured real sites first, then any admin-panel websites whose URL is not already featured. */
-export function mergeWebsites<T extends { projectUrl?: string | null }>(apiWebsites: T[]): T[] {
+/** Keep the existing featured order without replacing manually added entries for new projects. */
+export function mergeWebsites<T extends { projectUrl?: string | null }>(apiWebsites: T[]): (T | FeaturedSite)[] {
   const featuredUrls = new Set(FEATURED_SITES.map((f) => normUrl(f.projectUrl)));
-  const rest = apiWebsites.filter((w) => !featuredUrls.has(normUrl(w.projectUrl)));
-  return [...(FEATURED_SITES as unknown as T[]), ...rest];
+  const leading = FEATURED_SITES.flatMap<T | FeaturedSite>((f) => {
+    const matches = f.preserveAddedEntry ? apiWebsites.filter((w) => normUrl(w.projectUrl) === normUrl(f.projectUrl)) : [];
+    return matches.length ? matches.map((w) => ({...w, demo: f.demo ?? ('demo' in w ? w.demo : undefined)})) : [f];
+  });
+  return [...leading, ...apiWebsites.filter((w) => !featuredUrls.has(normUrl(w.projectUrl)))];
 }
