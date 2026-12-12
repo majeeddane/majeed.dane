@@ -3,20 +3,21 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { LanguageProvider } from "@/lib/language-context";
 import GsapProvider from "@/components/ui/gsap-provider";
-import CustomCursor from "@/components/ui/custom-cursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://al-daani.xyz'),
-  title: "عبدالمجيد الضاعني | مصمم جرافيك",
+  title: "عبدالمجيد ضاعني | مصمم جرافيك ومطور ويب",
   description:
-    "مصمم جرافيك متخصص في الهوية البصرية والتصميم التجاري والمحتوى الإبداعي، مع خبرة في تصميم المعارض والبروفايلات التجارية والمشاريع الرقمية. الرياض، السعودية.",
+    "مصمم جرافيك ومطور مواقع (Next.js / React) متخصص في الهوية البصرية والتصميم التجاري والمحتوى الإبداعي، مع خبرة في تصميم المعارض والبروفايلات التجارية والمشاريع الرقمية. الرياض، السعودية.",
   keywords: [
     "مصمم جرافيك",
     "هوية بصرية",
     "تصميم معارض",
     "بروفايلات شركات",
-    "عبدالمجيد الضاعني",
+    "عبدالمجيد ضاعني",
     "Graphic Designer",
+    "Web Developer",
+    "Next.js Developer",
     "Brand Identity",
     "Exhibition Design",
     "Corporate Profiles",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     "Saudi Arabia",
     "تصميم الرياض",
   ],
-  authors: [{ name: "عبدالمجيد الضاعني", url: "https://al-daani.xyz" }],
+  authors: [{ name: "عبدالمجيد ضاعني", url: "https://al-daani.xyz" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "عبدالمجيد الضاعني | مصمم جرافيك",
+    title: "عبدالمجيد ضاعني | مصمم جرافيك ومطور ويب",
     description:
       "مصمم جرافيك متخصص في الهوية البصرية والتصميم التجاري والمحتوى الإبداعي، مع خبرة في تصميم المعارض والبروفايلات التجارية والمشاريع الرقمية.",
     type: "website",
@@ -45,13 +46,13 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: "عبدالمجيد الضاعني | مصمم جرافيك",
+        alt: "عبدالمجيد ضاعني | مصمم جرافيك ومطور ويب",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "عبدالمجيد الضاعني | مصمم جرافيك",
+    title: "عبدالمجيد ضاعني | مصمم جرافيك ومطور ويب",
     description:
       "مصمم جرافيك متخصص في الهوية البصرية والتصميم التجاري والمحتوى الإبداعي.",
     images: ['/og-image.png'],
@@ -85,9 +86,9 @@ export default function RootLayout({
   const schemaOrgData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "عبدالمجيد الضاعني",
+    name: "عبدالمجيد ضاعني",
     alternateName: "Abdulmajeed Aldhanei",
-    jobTitle: "Graphic Designer",
+    jobTitle: "Graphic Designer & Web Developer",
     description:
       "Graphic designer specializing in visual identity, brand design, exhibition design, and corporate profiles. Based in Riyadh, Saudi Arabia.",
     url: "https://al-daani.xyz",
@@ -137,7 +138,6 @@ export default function RootLayout({
         <GsapProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </GsapProvider>
-        <CustomCursor />
         <Toaster />
       </body>
     </html>

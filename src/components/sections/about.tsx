@@ -92,7 +92,7 @@ export default function AboutSection({ initialContent = [] }: AboutSectionProps)
               {aboutImageUrl ? (
                 <img
                   src={aboutImageUrl}
-                  alt={t('عبدالمجيد الضاعني', 'Abdulmajeed Aldhanei')}
+                  alt={t('عبدالمجيد ضاعني', 'Abdulmajeed Dhanei')}
                   className="w-full h-full object-cover"
                   loading="eager"
                   fetchPriority="high"

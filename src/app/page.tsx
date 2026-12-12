@@ -1,3 +1,4 @@
+import TechStrip from '@/components/sections/tech-strip';
 import Header from '@/components/sections/header';
 import HeroSection from '@/components/sections/hero';
 import PortfolioSection from '@/components/sections/portfolio';
@@ -52,6 +53,7 @@ export default async function Home() {
         {/* 1. Hero Section */}
         <HeroSection initialContent={initialContent} />
 
+        <TechStrip />
         {/* 2. Selected Work */}
         <PortfolioSection />
 

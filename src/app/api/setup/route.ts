@@ -9,7 +9,7 @@ function hashPassword(password: string): string {
 }
 
 const DEFAULT_CONTENT = [
-  { key: 'hero_name_ar', value_ar: 'عبدالمجيد محمد يحيى الضاعني', value_en: 'Abdulmajeed Mohammed Yahya Al-Daani', type: 'text' },
+  { key: 'hero_name_ar', value_ar: 'عبدالمجيد محمد يحيى ضاعني', value_en: 'Abdulmajeed Mohammed Yahya Dhanei', type: 'text' },
   { key: 'hero_title_ar', value_ar: 'مصمم جرافيك | أخصائي تسويق رقمي | مطوّر مواقع ويب', value_en: 'Graphic Designer | Digital Marketing Specialist | Web Developer', type: 'text' },
   { key: 'hero_tagline_ar', value_ar: 'أبدع بالتصميم، أخطط بالتسويق، وأوظّف الذكاء الاصطناعي لصناعة مخرجات استثنائية', value_en: 'Creative in Design, Strategic in Marketing, Leveraging AI for Exceptional Results', type: 'text' },
   { key: 'about_ar', value_ar: 'مصمم جرافيك ومسوّق رقمي، خريج علوم حاسوب، يمتلك خبرة عملية في العمل الحر امتدت لعدة سنوات في تصميم الهويات البصرية، وإدارة حسابات التواصل الاجتماعي، وإعداد وإدارة الحملات الإعلانية الممولة لعملاء من قطاعات متنوعة. يمزج بين الحس الإبداعي في التصميم والتخطيط التسويقي المدروس، مستعينًا بأدوات الذكاء الاصطناعي لتسريع الإنتاج ورفع جودة المخرجات.', value_en: 'Graphic designer and digital marketer, computer science graduate, with years of freelance experience in visual identity design, social media management, and creating/managing funded advertising campaigns for clients across diverse sectors. Combines creative design sensibility with strategic marketing planning, leveraging AI tools to accelerate production and enhance output quality.', type: 'text' },
@@ -20,7 +20,7 @@ const DEFAULT_CONTENT = [
   { key: 'about_license', value_ar: 'رخصة قيادة سارية - السعودية', value_en: 'Valid Saudi driving license', type: 'badge' },
   { key: 'about_teamwork', value_ar: 'قادر على العمل ضمن فريق', value_en: 'Team player', type: 'badge' },
   { key: 'about_location', value_ar: 'الرياض، السعودية', value_en: 'Riyadh, Saudi Arabia', type: 'badge' },
-  { key: 'education_ar', value_ar: 'بكالوريوس علوم حاسوب — الكلية الدولية، صنعاء، اليمن — 2023', value_en: "Bachelor of Computer Science — International College, Sana'a, Yemen — 2023", type: 'text' },
+  { key: 'education_ar', value_ar: 'دبلوم علوم حاسوب — الكلية الدولية للعلوم الصحية والتقنية، اليمن — 2023', value_en: "Computer Science Diploma — International College of Health and Technology Sciences, Yemen — 2023", type: 'text' },
   { key: 'contact_phone', value_ar: '+966 55 476 7928', value_en: '+966 55 476 7928', type: 'contact' },
   { key: 'contact_email', value_ar: 'majeed.dane@gmail.com', value_en: 'majeed.dane@gmail.com', type: 'contact' },
   { key: 'contact_location', value_ar: 'الرياض، السعودية', value_en: 'Riyadh, Saudi Arabia', type: 'contact' },

@@ -52,7 +52,7 @@ export default function GsapProvider({ children }: { children: React.ReactNode }
       }
     };
 
-    initLenis();
+    // Lenis smooth-scroll removed for speed (native scrolling is faster on mobile)
 
     // ── GSAP Global Defaults ────────────────────────────
     gsap.defaults({ ease: 'power3.out' });
@@ -175,7 +175,6 @@ export default function GsapProvider({ children }: { children: React.ReactNode }
     });
 
     return () => {
-      lenis?.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
       revealObserver.disconnect();
       clearTimeout(rescanTimer);

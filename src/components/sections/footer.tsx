@@ -69,7 +69,7 @@ export default function Footer({ initialContent = [] }: FooterProps) {
           <div>
             <h3 className="text-xl font-bold tracking-tight text-white mb-1">
               <span style={{ color: '#C9A84C' }}>{t('عبدالمجيد', 'Abdulmajeed')}</span>
-              {t(' الضاعني', ' Aldhanei')}
+              {t(' ضاعني', ' Dhanei')}
             </h3>
             <p className="text-xs font-semibold uppercase tracking-widest text-white/30 mb-4">
               {t('مصمم جرافيك', 'Graphic Designer')}
@@ -159,7 +159,7 @@ export default function Footer({ initialContent = [] }: FooterProps) {
             {/* Copyright */}
             <div className="mt-10 pt-6 border-t border-white/[0.06]">
               <p className="text-xs text-white/25">
-                © {new Date().getFullYear()} {t('عبدالمجيد الضاعني', 'Abdulmajeed Aldhanei')}
+                © {new Date().getFullYear()} {t('عبدالمجيد ضاعني', 'Abdulmajeed Dhanei')}
               </p>
             </div>
           </div>
